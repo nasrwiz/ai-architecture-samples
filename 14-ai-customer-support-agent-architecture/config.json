@@ -1,0 +1,11 @@
+{
+  "allowList": [
+    "get_case",
+    "search_handbook",
+    "draft_reply"
+  ],
+  "forbidden": [
+    "send_reply",
+    "issue_refund"
+  ]
+}

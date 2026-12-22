@@ -1,0 +1,9 @@
+{
+  "job": "Propose a meeting time. Do not send the invite.",
+  "owner": "desk-owner",
+  "maxTurns": 4,
+  "allowList": [
+    "lookup_free_slot"
+  ],
+  "model": "fake-scripted-model"
+}

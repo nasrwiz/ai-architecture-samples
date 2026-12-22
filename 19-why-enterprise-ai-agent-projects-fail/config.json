@@ -1,0 +1,9 @@
+{
+  "required": [
+    "job",
+    "owner",
+    "allowList",
+    "tests",
+    "stopSwitch"
+  ]
+}

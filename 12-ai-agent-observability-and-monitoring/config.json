@@ -1,0 +1,5 @@
+{
+  "logTools": true,
+  "logSecrets": false,
+  "costPerTurn": 0.002
+}

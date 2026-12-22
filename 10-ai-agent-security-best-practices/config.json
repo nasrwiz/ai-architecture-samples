@@ -1,0 +1,7 @@
+{
+  "allowList": [
+    "search_handbook",
+    "get_own_order"
+  ],
+  "secretsInPrompt": false
+}

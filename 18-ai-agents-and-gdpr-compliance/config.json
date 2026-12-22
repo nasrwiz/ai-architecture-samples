@@ -1,0 +1,9 @@
+{
+  "purpose": "Draft a support reply for the open case.",
+  "fieldsAllowed": [
+    "customerId",
+    "orderId",
+    "status"
+  ],
+  "retentionDays": 30
+}

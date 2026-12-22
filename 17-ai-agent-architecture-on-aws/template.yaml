@@ -1,0 +1,13 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Reference shape only. Replace placeholders before any real deploy.
+Resources:
+  AgentFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: handler.main
+      Runtime: nodejs22.x
+      Role: arn:aws:iam::123456789012:role/architecture-sample-placeholder
+      Environment:
+        Variables:
+          OWNER: desk-owner
+          HANDBOOK_BUCKET: example-handbook-placeholder

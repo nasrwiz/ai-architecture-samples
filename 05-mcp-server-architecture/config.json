@@ -1,0 +1,6 @@
+{
+  "serverName": "handbook-server",
+  "allowList": [
+    "search_handbook"
+  ]
+}

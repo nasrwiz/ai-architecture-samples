@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "The job is written in one testable sentence.",
+    "Forbidden actions are listed.",
+    "A named owner can pause the agent.",
+    "Identity is checked before company records are read.",
+    "The agent uses the asking person’s rights.",
+    "Tools are narrow and sit on an allow list.",
+    "Risky acts wait for a real yes.",
+    "The stop switch works.",
+    "Memory and retention rules are set.",
+    "The purpose of personal-data use is written down.",
+    "Tests cover success, failure, refusal and unsafe asks.",
+    "Logs show one request from start to finish.",
+    "A cost budget exists per request and per team.",
+    "Quality checks were kept while unused turns were cut.",
+    "A person watched live drafts before the audience widened.",
+    "A security reviewer has seen the fence.",
+    "A privacy reviewer has seen the personal-data path.",
+    "The desk can explain one request, including sources and approval.",
+    "The release can be reversed.",
+    "Legal, channel and platform duties have had their own review."
+  ]
+}

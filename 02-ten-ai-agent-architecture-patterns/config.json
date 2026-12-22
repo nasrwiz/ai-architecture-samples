@@ -1,0 +1,10 @@
+{
+  "patterns": [
+    "router",
+    "rag",
+    "human-in-the-loop"
+  ],
+  "allowList": [
+    "search_handbook"
+  ]
+}

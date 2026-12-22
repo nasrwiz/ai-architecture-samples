@@ -1,0 +1,7 @@
+{
+  "gatedActions": [
+    "send_reply",
+    "issue_refund"
+  ],
+  "approver": "desk-owner"
+}

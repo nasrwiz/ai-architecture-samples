@@ -1,0 +1,8 @@
+name = "architecture-sample-agent"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+OWNER = "desk-owner"
+# Put real secrets in secret storage, never in this file.
+# MODEL_API_KEY belongs in `wrangler secret put`.

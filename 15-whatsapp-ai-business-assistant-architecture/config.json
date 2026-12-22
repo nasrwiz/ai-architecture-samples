@@ -1,0 +1,8 @@
+{
+  "channel": "whatsapp-business-official",
+  "requireConsent": true,
+  "allowList": [
+    "hours",
+    "own_order_status"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "runtime": "aws-lambda-shape",
+  "regionPlaceholder": "eu-west-1",
+  "allowList": [
+    "search_handbook"
+  ]
+}

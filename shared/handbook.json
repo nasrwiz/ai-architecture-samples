@@ -1,0 +1,33 @@
+{
+  "pages": [
+    {
+      "id": "refund-window",
+      "title": "Refund window",
+      "text": "A customer may ask for a refund within 14 days of delivery if the item is unused."
+    },
+    {
+      "id": "delay-policy",
+      "title": "Delayed orders",
+      "text": "If an order is more than 3 days late, the desk may offer a delivery update. A refund still needs a person."
+    },
+    {
+      "id": "opening-hours",
+      "title": "Opening hours",
+      "text": "The desk is open Monday to Friday, 09:00 to 17:00."
+    }
+  ],
+  "orders": [
+    {
+      "id": "A-100",
+      "customerId": "cust-amina",
+      "status": "delayed",
+      "daysLate": 4
+    },
+    {
+      "id": "B-200",
+      "customerId": "cust-other",
+      "status": "delivered",
+      "daysLate": 0
+    }
+  ]
+}

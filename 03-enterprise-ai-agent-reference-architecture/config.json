@@ -1,0 +1,7 @@
+{
+  "owner": "support-lead",
+  "allowList": [
+    "search_handbook"
+  ],
+  "requireIdentity": true
+}

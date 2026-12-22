@@ -1,0 +1,7 @@
+{
+  "runtime": "cloudflare-worker-shape",
+  "allowList": [
+    "search_handbook"
+  ],
+  "stateTtlSeconds": 300
+}

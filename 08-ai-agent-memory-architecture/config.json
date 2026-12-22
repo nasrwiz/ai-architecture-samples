@@ -1,0 +1,5 @@
+{
+  "sessionTtlMs": 50,
+  "keepWorkingNotes": true,
+  "longKnowledge": "handbook-search"
+}

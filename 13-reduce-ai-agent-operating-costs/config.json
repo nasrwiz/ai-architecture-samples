@@ -1,0 +1,5 @@
+{
+  "maxContextChars": 280,
+  "maxTurns": 3,
+  "cacheLookups": true
+}

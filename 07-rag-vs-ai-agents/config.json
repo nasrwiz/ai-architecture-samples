@@ -1,0 +1,8 @@
+{
+  "ragFor": "lookup",
+  "agentFor": "multi-step-draft",
+  "allowList": [
+    "search_handbook",
+    "get_order"
+  ]
+}
