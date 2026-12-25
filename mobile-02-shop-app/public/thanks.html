@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Order · North Window Ceramics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header><p class="brand"><a href="/">North Window Ceramics</a></p></header>
+      <main>
+        <h1>Order status</h1>
+        <div id="order" class="panel">Checking the order…</div>
+      </main>
+      <footer>
+        <p><a href="/shipping.html">Shipping</a> · <a href="/refunds.html">Refunds</a> · <a href="/help.html">Help</a></p>
+      </footer>
+      <nav class="tabbar" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/catalog.html">Catalog</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/help.html">Help</a>
+      </nav>
+    </div>
+    <script type="module">
+      const root = document.querySelector("#order");
+      const orderId = new URLSearchParams(location.search).get("order");
+      const response = await fetch(`/api/orders/${encodeURIComponent(orderId || "")}`);
+      root.replaceChildren();
+      if (!response.ok) {
+        const missing = document.createElement("p");
+        missing.textContent = "No order was found. A thank-you screen is not proof of payment.";
+        root.append(missing);
+      } else {
+        const order = await response.json();
+        const line = document.createElement("p");
+        if (order.status === "paid") {
+          line.textContent = `Sample order ${order.id} is marked paid for ${order.amount} ${order.currency}.`;
+          root.append(line);
+        } else if (order.status === "cancelled") {
+          line.textContent = `Payment was cancelled. Order ${order.id} is not paid.`;
+          const back = document.createElement("p");
+          const link = document.createElement("a");
+          link.href = "/cart.html";
+          link.textContent = "Return to the cart";
+          back.append(link);
+          root.append(line, back);
+        } else {
+          line.textContent = `Order ${order.id} is still pending. Opening this screen did not confirm payment.`;
+          root.append(line);
+        }
+      }
+    </script>
+  </body>
+</html>

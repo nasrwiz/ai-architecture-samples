@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Catalog · North Window Ceramics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header><p class="brand"><a href="/">North Window Ceramics</a></p></header>
+      <main>
+        <h1>Catalog</h1>
+        <div id="catalog"></div>
+      </main>
+      <footer>
+        <p><a href="/shipping.html">Shipping</a> · <a href="/refunds.html">Refunds</a> · <a href="/help.html">Help</a></p>
+      </footer>
+      <nav class="tabbar" aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/catalog.html">Catalog</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/help.html">Help</a>
+      </nav>
+    </div>
+    <script type="module">
+      const catalog = document.querySelector("#catalog");
+      const products = await fetch("/api/products").then((response) => response.json());
+      for (const product of products) {
+        const card = document.createElement("article");
+        card.className = "card";
+        const link = document.createElement("a");
+        link.href = `/product.html?id=${encodeURIComponent(product.id)}`;
+        const image = document.createElement("img");
+        image.src = product.image;
+        image.alt = product.name;
+        link.append(image);
+        const title = document.createElement("h2");
+        const titleLink = document.createElement("a");
+        titleLink.href = link.href;
+        titleLink.textContent = product.name;
+        title.append(titleLink);
+        const price = document.createElement("p");
+        price.textContent = `${product.price} ${product.currency}`;
+        const stock = document.createElement("p");
+        stock.className = "muted";
+        stock.textContent = product.available ? "Available" : "Currently unavailable";
+        card.append(link, title, price, stock);
+        catalog.append(card);
+      }
+    </script>
+  </body>
+</html>

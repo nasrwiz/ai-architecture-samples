@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "node scripts/run-all.mjs",
-    "test:websites": "node scripts/check-websites.mjs"
+    "test:websites": "node scripts/check-websites.mjs",
+    "test:mobile": "node scripts/check-mobile.mjs"
   }
 }
