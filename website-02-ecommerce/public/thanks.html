@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order · North Window Ceramics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand"><a href="/">North Window Ceramics</a></p>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/catalog.html">Catalog</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/help.html">Help</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Order status</h1>
+      <div id="order" class="panel">Checking the order…</div>
+    </main>
+    <footer>
+      <p><a href="/shipping.html">Shipping</a> · <a href="/refunds.html">Refunds</a> · <a href="/help.html">Help</a></p>
+    </footer>
+    <script type="module">
+      const root = document.querySelector("#order");
+      const orderId = new URLSearchParams(location.search).get("order");
+      const response = await fetch(`/api/orders/${encodeURIComponent(orderId || "")}`);
+      if (!response.ok) {
+        root.innerHTML = "<p>No order was found. A thank-you page is not proof of payment.</p>";
+      } else {
+        const order = await response.json();
+        if (order.status === "paid") {
+          root.innerHTML = `<p>Sample order ${order.id} is marked paid for ${order.amount} ${order.currency}.</p>`;
+        } else if (order.status === "cancelled") {
+          root.innerHTML = `<p>Payment was cancelled. Order ${order.id} is not paid.</p><p><a href="/cart.html">Return to the cart</a></p>`;
+        } else {
+          root.innerHTML = `<p>Order ${order.id} is still pending. Opening this page did not confirm payment.</p>`;
+        }
+      }
+    </script>
+  </body>
+</html>

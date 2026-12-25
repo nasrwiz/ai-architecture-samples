@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cart · North Window Ceramics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand"><a href="/">North Window Ceramics</a></p>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/catalog.html">Catalog</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/help.html">Help</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Cart</h1>
+      <div id="cart" class="panel"></div>
+    </main>
+    <footer>
+      <p><a href="/shipping.html">Shipping</a> · <a href="/refunds.html">Refunds</a> · <a href="/help.html">Help</a></p>
+    </footer>
+    <script type="module">
+      import { readCart, writeCart } from "/cart.js";
+      const root = document.querySelector("#cart");
+      const products = await fetch("/api/products").then((response) => response.json());
+      const byId = new Map(products.map((product) => [product.id, product]));
+
+      function render() {
+        const cart = readCart().filter((item) => byId.has(item.id) && item.quantity > 0);
+        writeCart(cart);
+        if (!cart.length) {
+          root.innerHTML = "<p>Your cart is empty.</p><p><a href='/catalog.html'>Browse the catalog</a></p>";
+          return;
+        }
+        let total = 0;
+        const rows = cart.map((item) => {
+          const product = byId.get(item.id);
+          const line = product.price * item.quantity;
+          total += line;
+          return `<tr>
+            <td>${product.name}</td>
+            <td><input data-id="${product.id}" type="number" min="1" value="${item.quantity}" /></td>
+            <td>${line} ${product.currency}</td>
+            <td><button type="button" data-remove="${product.id}" class="secondary">Remove</button></td>
+          </tr>`;
+        }).join("");
+        root.innerHTML = `
+          <table>
+            <thead><tr><th>Item</th><th>Quantity</th><th>Line total</th><th></th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+          <p>Cart total: ${total} EUR</p>
+          <p class="muted">The server looks up these prices again before checkout.</p>
+          <button type="button" id="checkout">Continue to sample checkout</button>
+        `;
+        root.querySelectorAll("input").forEach((input) => {
+          input.addEventListener("change", () => {
+            const next = readCart().map((item) => item.id === input.dataset.id ? { ...item, quantity: Number(input.value) } : item);
+            writeCart(next);
+            render();
+          });
+        });
+        root.querySelectorAll("[data-remove]").forEach((button) => {
+          button.addEventListener("click", () => {
+            writeCart(readCart().filter((item) => item.id !== button.dataset.remove));
+            render();
+          });
+        });
+        root.querySelector("#checkout").addEventListener("click", async () => {
+          const response = await fetch("/api/checkout", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ items: readCart() }),
+          });
+          const data = await response.json();
+          if (!response.ok) {
+            root.insertAdjacentHTML("beforeend", `<p>${data.error}</p>`);
+            return;
+          }
+          location.href = data.checkoutUrl;
+        });
+      }
+
+      render();
+    </script>
+  </body>
+</html>

@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node scripts/run-all.mjs"
+    "test": "node scripts/run-all.mjs",
+    "test:websites": "node scripts/check-websites.mjs"
   }
 }

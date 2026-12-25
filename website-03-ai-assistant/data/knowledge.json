@@ -1,0 +1,38 @@
+[
+  {
+    "question": "What is this site?",
+    "answer": "This is the personal site of Amina Rahman, an independent operations consultant in Lisbon.",
+    "href": "/",
+    "title": "Home"
+  },
+  {
+    "question": "What does Amina do?",
+    "answer": "Amina helps small teams write clearer operating notes, turn a weekly review into a short decision list, and run a calm handover.",
+    "href": "/work.html",
+    "title": "Work"
+  },
+  {
+    "question": "How can I contact Amina?",
+    "answer": "Use the contact page. The sample address is hello@example.com.",
+    "href": "/contact.html",
+    "title": "Contact"
+  },
+  {
+    "question": "Does Amina publish client names?",
+    "answer": "No. The site does not publish client names.",
+    "href": "/about.html",
+    "title": "About"
+  },
+  {
+    "question": "Has Amina published a book?",
+    "answer": "No. The writing page says she has not published a book, talk or paper yet.",
+    "href": "/writing.html",
+    "title": "Writing"
+  },
+  {
+    "question": "Where is Amina based?",
+    "answer": "The site says Amina works from Lisbon, Portugal.",
+    "href": "/about.html",
+    "title": "About"
+  }
+]

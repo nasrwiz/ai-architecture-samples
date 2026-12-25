@@ -1,0 +1,29 @@
+[
+  {
+    "id": "small-pouring-bowl",
+    "name": "Small pouring bowl",
+    "price": 28,
+    "currency": "EUR",
+    "description": "A handmade bowl for the kitchen table. Packed in a cardboard box.",
+    "image": "/images/small-pouring-bowl.svg",
+    "available": true
+  },
+  {
+    "id": "wide-serving-plate",
+    "name": "Wide serving plate",
+    "price": 42,
+    "currency": "EUR",
+    "description": "A wide plate for bread or fruit. Packed in a cardboard box.",
+    "image": "/images/wide-serving-plate.svg",
+    "available": false
+  },
+  {
+    "id": "narrow-bud-vase",
+    "name": "Narrow bud vase",
+    "price": 36,
+    "currency": "EUR",
+    "description": "A narrow vase for one or two stems. Packed in a cardboard box.",
+    "image": "/images/narrow-bud-vase.svg",
+    "available": true
+  }
+]

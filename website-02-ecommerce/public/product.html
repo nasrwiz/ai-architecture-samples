@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Product · North Window Ceramics</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand"><a href="/">North Window Ceramics</a></p>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/catalog.html">Catalog</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/help.html">Help</a>
+      </nav>
+    </header>
+    <main id="product">
+      <p>Loading product…</p>
+    </main>
+    <footer>
+      <p><a href="/shipping.html">Shipping</a> · <a href="/refunds.html">Refunds</a> · <a href="/help.html">Help</a></p>
+    </footer>
+    <script type="module">
+      import { addItem } from "/cart.js";
+      const id = new URLSearchParams(location.search).get("id");
+      const main = document.querySelector("#product");
+      const response = await fetch(`/api/products/${encodeURIComponent(id || "")}`);
+      if (!response.ok) {
+        main.innerHTML = "<h1>Product not found</h1><p>Return to the catalog and choose a listed piece.</p>";
+      } else {
+        const product = await response.json();
+        document.title = `${product.name} · North Window Ceramics`;
+        main.innerHTML = `
+          <h1>${product.name}</h1>
+          <img class="product-photo" src="${product.image}" alt="${product.name}" />
+          <p>${product.description}</p>
+          <p>${product.price} ${product.currency}</p>
+          <p class="muted">${product.available ? "Available" : "Currently unavailable"}</p>
+          ${product.available ? '<button type="button" id="add">Add to cart</button>' : ""}
+        `;
+        document.querySelector("#add")?.addEventListener("click", () => {
+          addItem(product.id, 1);
+          location.href = "/cart.html";
+        });
+      }
+    </script>
+  </body>
+</html>

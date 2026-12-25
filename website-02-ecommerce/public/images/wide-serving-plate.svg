@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="plate-title">
+  <title id="plate-title">Illustration of a wide serving plate</title>
+  <rect width="640" height="420" fill="#f7f3ea"/>
+  <ellipse cx="320" cy="230" rx="190" ry="58" fill="#dceae4"/>
+  <ellipse cx="320" cy="214" rx="190" ry="58" fill="#c4a46a"/>
+  <ellipse cx="320" cy="214" rx="120" ry="34" fill="#f7f3ea"/>
+</svg>

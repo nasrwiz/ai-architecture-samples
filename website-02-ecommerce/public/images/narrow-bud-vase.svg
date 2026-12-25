@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="vase-title">
+  <title id="vase-title">Illustration of a narrow bud vase</title>
+  <rect width="640" height="420" fill="#f7f3ea"/>
+  <path d="M292 92h56c8 40 18 70 18 118 0 70-28 118-46 118s-46-48-46-118c0-48 10-78 18-118z" fill="#154e43"/>
+  <ellipse cx="320" cy="92" rx="28" ry="10" fill="#1f6a5b"/>
+  <path d="M320 70c0-24 18-36 18-36" fill="none" stroke="#287c70" stroke-width="6"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="bowl-title">
+  <title id="bowl-title">Illustration of a small pouring bowl</title>
+  <rect width="640" height="420" fill="#f7f3ea"/>
+  <ellipse cx="320" cy="250" rx="150" ry="46" fill="#dceae4"/>
+  <path d="M180 210c20 90 260 90 280 0v-20c-20 70-260 70-280 0z" fill="#1f6a5b"/>
+  <ellipse cx="320" cy="190" rx="140" ry="40" fill="#287c70"/>
+  <path d="M430 188c40-8 62 18 48 42" fill="none" stroke="#154e43" stroke-width="10" stroke-linecap="round"/>
+</svg>

@@ -1,8 +1,10 @@
 # AI architecture samples
 
-Public sample code and configuration for the 20 architecture guides on [nasrullah.me](https://nasrullah.me/architecture).
+Public sample code and configuration for the architecture guides and website tutorials on [nasrullah.me](https://nasrullah.me).
 
-Each folder matches one guide. The samples are small on purpose. They show the shape: job, tools, fence, trail and owner. They are not a production system, and they do not contain secrets or customer data.
+Each architecture folder matches one guide. The samples are small on purpose. They show the shape: job, tools, fence, trail and owner. They are not a production system, and they do not contain secrets or customer data.
+
+The website folders are working samples for the three Website Development with AI tutorials. They use fictional names and example prices.
 
 Spanish pages on the site link here as well. The sample code and these notes are in English.
 
@@ -10,6 +12,7 @@ Spanish pages on the site link here as well. The sample code and these notes are
 
 ```bash
 npm test
+npm run test:websites
 ```
 
 Node.js 22 or newer is enough. No install step is required.
@@ -37,8 +40,16 @@ Node.js 22 or newer is enough. No install step is required.
 19. [Why Enterprise AI Agent Projects Fail](19-why-enterprise-ai-agent-projects-fail/) — [guide](https://nasrullah.me/architecture/why-enterprise-ai-agent-projects-fail)
 20. [The Enterprise AI Agent Production Readiness Checklist](20-enterprise-ai-agent-production-readiness-checklist/) — [guide](https://nasrullah.me/architecture/enterprise-ai-agent-production-readiness-checklist)
 
+## Website samples
+
+1. [Personal branding website](website-01-personal-branding/) — [tutorial](https://nasrullah.me/technology/website-development/personal-branding-website)
+2. [E-commerce website](website-02-ecommerce/) — [tutorial](https://nasrullah.me/technology/website-development/ecommerce-website)
+3. [Website AI assistant](website-03-ai-assistant/) — [tutorial](https://nasrullah.me/technology/website-development/website-ai-assistant)
+
 ## Safety
 
 Security samples show refusals and allow lists. They are not attack scripts.
 The GDPR sample is an architecture view, not legal advice.
 Cloudflare and AWS files are reference shapes with placeholder accounts and roles.
+The shop sample uses a demo checkout. It does not collect card numbers or live payment keys.
+The assistant sample answers from a knowledge file. It does not call a live model.

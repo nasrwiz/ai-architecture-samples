@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Amina Rahman · Website assistant sample</title>
+    <meta name="description" content="A fictional personal site with a grounded website assistant." />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header>
+      <p class="brand"><a href="/">Amina Rahman</a></p>
+      <nav aria-label="Main">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/work.html">Work</a>
+        <a href="/writing.html">Writing</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Clearer operating notes for small teams</h1>
+      <p>Amina Rahman is an independent operations consultant in Lisbon. She helps managers turn a messy weekly review into a short decision list.</p>
+    </main>
+    <section class="assistant" aria-labelledby="assistant-title">
+      <h2 id="assistant-title">Website assistant</h2>
+      <p class="muted">You are talking to an assistant. It answers from this site. For anything private, use the contact page.</p>
+      <form id="assistant-form">
+        <label for="assistant-question">Your question</label>
+        <input id="assistant-question" name="question" maxlength="400" required />
+        <button type="submit">Send</button>
+      </form>
+      <p id="assistant-reply" aria-live="polite"></p>
+      <p id="assistant-source"></p>
+      <p><a href="/contact.html">Contact a person</a></p>
+    </section>
+    <footer>
+      <p>Amina Rahman · <a href="/contact.html">Contact</a></p>
+    </footer>
+    <script src="/assistant.js"></script>
+  </body>
+</html>
